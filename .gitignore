@@ -2,6 +2,11 @@
 node_modules/
 dist/
 .turbo/
+.cache/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
 .env
 .env.*
 !.env.example

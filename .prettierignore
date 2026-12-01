@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+dist/
+node_modules/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+TaxBuddy-Build-Spec.md
+skills/**/*.md
+plugins/**/*.md

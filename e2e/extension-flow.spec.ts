@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -99,6 +99,56 @@ test.describe("MV3 Browser Extension no-key vertical slice", () => {
       const optionsPage = await context.newPage();
       await optionsPage.goto(`chrome-extension://${extensionId}/options.html`);
       await expect(optionsPage.getByTestId("ai-mode-disclosure")).toContainText("MockAIProvider");
+    } finally {
+      await context.close();
+      rmSync(userDataDir, { recursive: true, force: true });
+    }
+  });
+
+  test("loads unpacked MV3 extension and completes smoke fill in installed Microsoft Edge when present", async () => {
+    test.skip(
+      !existsSync("/Applications/Microsoft Edge.app"),
+      "Microsoft Edge.app not installed on this runner"
+    );
+
+    const userDataDir = mkdtempSync(path.join(tmpdir(), "taxbuddy-edge-e2e-"));
+    const context = await chromium.launchPersistentContext(userDataDir, {
+      channel: "msedge",
+      headless: true,
+      args: [
+        `--disable-extensions-except=${extensionDistPath}`,
+        `--load-extension=${extensionDistPath}`
+      ]
+    });
+
+    try {
+      let [sw] = context.serviceWorkers();
+      if (!sw) {
+        sw = await context.waitForEvent("serviceworker");
+      }
+      const extensionId = sw.url().split("/")[2]!;
+      expect(extensionId).toBeTruthy();
+
+      const demoPage = await context.newPage();
+      await demoPage.goto("http://127.0.0.1:4173");
+      const demoTabId = await sw.evaluate(async () => {
+        const tabs = await chrome.tabs.query({ url: "http://127.0.0.1/*" });
+        return tabs[0]?.id ?? null;
+      });
+
+      const sidePanel = await context.newPage();
+      await sidePanel.goto(`chrome-extension://${extensionId}/sidepanel.html?tabId=${demoTabId}`);
+      await sidePanel.getByTestId("load-synthetic-fixture-btn").click();
+      await sidePanel.getByTestId("read-consent-checkbox").check();
+      await sidePanel.getByTestId("dry-run-preview-btn").click();
+      await expect(sidePanel.getByTestId("confirmation-panel")).toBeVisible();
+      await sidePanel.getByTestId("confirm-write-btn").click();
+      await expect(sidePanel.getByTestId("execution-evidence-card")).toContainText(
+        "回读通过：true"
+      );
+      await expect(demoPage.locator('[data-taxbuddy-field="rent-work-city"]')).toHaveValue(
+        "上海市"
+      );
     } finally {
       await context.close();
       rmSync(userDataDir, { recursive: true, force: true });

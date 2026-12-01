@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="TaxBuddy Logo">
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#065F46" />
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="#047857" />
+  <!-- Rounded T vertical stem and left crossbar -->
+  <path
+    d="M34 44H68M64 44V92"
+    stroke="#FAF8F5"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Upper-right checkmark integrated into T crossbar -->
+  <path
+    d="M66 46L78 58L98 34"
+    stroke="#FBBF24"
+    stroke-width="13"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

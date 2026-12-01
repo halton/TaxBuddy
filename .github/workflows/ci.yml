@@ -40,5 +40,8 @@ jobs:
       - name: Unit and integration tests
         run: pnpm test
 
+      - name: Install Playwright Chromium and run MV3 extension E2E
+        run: pnpm exec playwright install chromium && pnpm test:e2e
+
       - name: Repository safety and skill checks
         run: pnpm check:repo

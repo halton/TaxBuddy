@@ -1,0 +1,33 @@
+{
+  "name": "@taxbuddy/extension",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@taxbuddy/automation-contracts": "workspace:*",
+    "@taxbuddy/browser-driver": "workspace:*",
+    "@taxbuddy/core": "workspace:*",
+    "@taxbuddy/filing-plan": "workspace:*",
+    "@taxbuddy/privacy": "workspace:*",
+    "@taxbuddy/rule-engine": "workspace:*",
+    "@taxbuddy/shared": "workspace:*",
+    "@taxbuddy/tax-domain": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.309",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsup": "^8.4.0",
+    "vite": "^6.2.1"
+  },
+  "scripts": {
+    "build": "vite build && tsup --config tsup.scripts.config.ts && node scripts/copy-manifest.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src scripts"
+  }
+}

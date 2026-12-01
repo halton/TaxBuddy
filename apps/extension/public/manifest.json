@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "TaxBuddy · 抵税棒棒棒 (Local Demo MVP)",
+  "version": "0.1.0",
+  "description": "该抵的，一个都别漏。本地优先、确定性模拟规则驱动的个税专项附加扣除准备与演示助手（非官方工具）。",
+  "permissions": ["sidePanel", "storage", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "打开 TaxBuddy 抵税棒棒棒"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

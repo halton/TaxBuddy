@@ -7,6 +7,7 @@ import {
 } from "@taxbuddy/filing-plan";
 import { maskValueByClassification, scrubFreeTextPii } from "@taxbuddy/privacy";
 import {
+  compareAnnualBonusFromProfile,
   evaluateTaxProfile,
   MOCK_RULESET_2026,
   POLICY_RESEARCH_CHECKED_AT,
@@ -347,6 +348,8 @@ export function generateFilingPlan(
   const clock = options.clock ?? new SystemClock();
   const ruleSet = options.ruleSet ?? MOCK_RULESET_2026;
   const evalOut = evaluateTaxProfile(profile, ruleSet);
+  const effectiveBonusComparison =
+    options.bonusComparison ?? compareAnnualBonusFromProfile(profile, evalOut.candidates);
 
   const tasks: FilingTask[] = [];
   const resolvedValuesByFieldId: Record<string, string> = {};
@@ -417,12 +420,12 @@ export function generateFilingPlan(
     });
   }
 
-  if (options.bonusComparison) {
-    if (options.bonusComparison.comparisonStatus === "compared") {
+  if (effectiveBonusComparison) {
+    if (effectiveBonusComparison.comparisonStatus === "compared") {
       const election =
-        options.bonusComparison.lowerTaxOption === "equal"
+        effectiveBonusComparison.lowerTaxOption === "equal"
           ? "merged"
-          : options.bonusComparison.lowerTaxOption;
+          : effectiveBonusComparison.lowerTaxOption;
       const fieldId = "annual_bonus.taxElection";
       resolvedValuesByFieldId[fieldId] = election;
       tasks.push({
@@ -450,7 +453,7 @@ export function generateFilingPlan(
         ],
         evidenceItemIds: ["ev-annual-bonus"],
         ruleReferences: ["mock-cn-annual-bonus-2026"],
-        sourceIds: [...options.bonusComparison.sourceIds],
+        sourceIds: [...effectiveBonusComparison.sourceIds],
         actions: [
           {
             intentId: "intent-annual_bonus-prepare",
@@ -468,16 +471,16 @@ export function generateFilingPlan(
         titleZh: "核实全年一次性奖金计税前置条件",
         status: "blocked",
         dependencies: [],
-        preconditionsZh: [options.bonusComparison.explanationZh],
+        preconditionsZh: [effectiveBonusComparison.explanationZh],
         blockingReasons: [
-          options.bonusComparison.comparisonStatus === "insufficient_information"
+          effectiveBonusComparison.comparisonStatus === "insufficient_information"
             ? "missing_information"
             : "requires_professional_review"
         ],
         fields: [],
         evidenceItemIds: ["ev-annual-bonus"],
         ruleReferences: ["mock-cn-annual-bonus-2026"],
-        sourceIds: [...options.bonusComparison.sourceIds],
+        sourceIds: [...effectiveBonusComparison.sourceIds],
         actions: []
       });
     }
@@ -511,7 +514,7 @@ export function generateFilingPlan(
     blockingReasons: hasExecutableTask ? [] : Array.from(globalBlocking),
     candidates: evalOut.candidates,
     evidenceChecklist: evalOut.evidenceChecklist,
-    bonusComparison: options.bonusComparison,
+    bonusComparison: effectiveBonusComparison,
     tasks,
     warningsZh: [MOCK_DATA_BANNER_ZH, MOCK_DATA_BANNER_EN, ...evalOut.globalLimitationsZh],
     disclaimersZh: [

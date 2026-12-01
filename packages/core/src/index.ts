@@ -499,7 +499,7 @@ export function generateFilingPlan(
 
   const candidatePlan: FilingPlan = {
     schemaVersion: "1.0",
-    planId: options.planId ?? `plan-${profile.profileId}-r${profile.revision}`,
+    planId: options.planId ?? `plan-${profile.taxYear}-r${profile.revision}`,
     revision: options.planRevision ?? 1,
     createdAt: clock.nowIso(),
     environment: "demo",

@@ -81,6 +81,7 @@ export function SidePanelApp(): React.JSX.Element {
   );
   const [profileVersionTick, setProfileVersionTick] = useState(0);
   const [readConsentGranted, setReadConsentGranted] = useState(false);
+  const [exportPersonalValuesConsent, setExportPersonalValuesConsent] = useState(false);
   const [automationPlan, setAutomationPlan] = useState<AutomationPlan | null>(null);
   const [executionEvidence, setExecutionEvidence] = useState<ExecutionEvidence | null>(null);
   const [activityLogs, setActivityLogs] = useState<ActivityEvent[]>([]);
@@ -230,6 +231,7 @@ export function SidePanelApp(): React.JSX.Element {
     );
     setProfileVersionTick((v) => v + 1);
     setReadConsentGranted(false);
+    setExportPersonalValuesConsent(false);
     setAutomationPlan(null);
     setExecutionEvidence(null);
     setExportedMarkdown(null);
@@ -601,6 +603,18 @@ export function SidePanelApp(): React.JSX.Element {
                   我同意读取当前本地演示页面（127.0.0.1:4173）表单现值以生成无副作用差异预览
                 </label>
 
+                <label
+                  style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "6px" }}
+                >
+                  <input
+                    type="checkbox"
+                    data-testid="export-personal-consent-checkbox"
+                    checked={exportPersonalValuesConsent}
+                    onChange={(e) => setExportPersonalValuesConsent(e.target.checked)}
+                  />
+                  单独同意在导出的准备摘要中包含当前会话填写字段（证件号与手机号仍自动脱敏）
+                </label>
+
                 <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                   <button
                     type="button"
@@ -621,7 +635,14 @@ export function SidePanelApp(): React.JSX.Element {
                   <button
                     type="button"
                     data-testid="export-summary-btn"
-                    onClick={() => setExportedMarkdown(exportRedactedPreparationSummary(plan))}
+                    onClick={() =>
+                      setExportedMarkdown(
+                        exportRedactedPreparationSummary(plan, {
+                          includePersonalValues: exportPersonalValuesConsent,
+                          resolvedValuesByFieldId: generatedBundle?.resolvedValuesByFieldId
+                        })
+                      )
+                    }
                     style={{
                       background: "#fff",
                       color: "#0f172a",

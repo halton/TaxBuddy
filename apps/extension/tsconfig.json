@@ -6,5 +6,11 @@
     "types": ["chrome"],
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts", "tsup.scripts.config.ts"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "test/**/*.ts",
+    "vite.config.ts",
+    "tsup.scripts.config.ts"
+  ]
 }

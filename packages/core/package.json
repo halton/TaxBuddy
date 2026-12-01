@@ -9,10 +9,18 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./cli": {
+      "types": "./dist/cli.d.ts",
+      "default": "./dist/cli.js"
     }
   },
+  "bin": {
+    "taxbuddy-core": "./bin/taxbuddy-core.mjs"
+  },
   "files": [
-    "dist"
+    "dist",
+    "bin"
   ],
   "dependencies": {
     "@taxbuddy/filing-plan": "workspace:*",

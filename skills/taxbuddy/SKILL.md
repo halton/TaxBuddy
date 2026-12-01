@@ -19,7 +19,7 @@ description: TaxBuddy 公用核心技能：帮助中国居民个人排查个税�
   - 网页表单 / Edge·Chrome 扩展侧栏：读取 [浏览器端技能](../taxbuddy-browser/SKILL.md)。
   - 手机个税 APP / 移动连接器驱动：读取 [移动端技能](../taxbuddy-mobile/SKILL.md)。
 
-本技能是有来源的准备指南，不是已经完成专业审核的生产税务规则引擎。当前项目没有可调用的 TaxBuddy Core 或官方执行适配器，不得虚构其返回值，也不得将准备性结果标为已核准资格或已申报。
+本技能是有来源的准备指南，不是已经完成专业审核的生产税务规则引擎。当处于本仓库环境且已构建 `TaxBuddy Core` 时，可调用本地零浏览器权限入口 `pnpm taxbuddy:cli --fixture shanghaiRenterWithChildAndParent --format json`（或 `--input <profile.json>`）生成经校验的模拟 `FilingPlan`；若宿主仅单独导入本技能、无本地 `TaxBuddy Core` CLI，仅输出人可读准备报告，不得虚构 `FilingPlan` 校验或官方申报执行结果。
 
 ## 1. 确认场景和边界
 

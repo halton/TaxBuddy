@@ -1,0 +1,26 @@
+{
+  "name": "@taxbuddy/mobile-connector",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@taxbuddy/automation-contracts": "workspace:*",
+    "@taxbuddy/filing-plan": "workspace:*",
+    "@taxbuddy/mobile-driver": "workspace:*",
+    "@taxbuddy/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@taxbuddy/core": "workspace:*",
+    "tsup": "^8.4.0",
+    "vitest": "^3.0.9"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run"
+  }
+}

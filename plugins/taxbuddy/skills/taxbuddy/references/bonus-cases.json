@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0",
+  "purpose": "Synthetic preparation-only acceptance fixtures; not an executable or professionally reviewed tax rule set.",
+  "researchCheckedAt": "2026-12-01",
+  "sourceIds": ["S01", "S06", "S07", "S12", "S15"],
+  "currency": "CNY",
+  "rounding": "ROUND_HALF_UP to 0.01 per final tax component; validate against official implementation before live use.",
+  "assumptions": [
+    "Resident individual with a single qualifying bonus; no donation, foreign credit, special relief or cross-category deductions unless explicitly flagged.",
+    "W is confirmed annual comprehensive income amount excluding B; D is total permitted annual deductions including CNY 60000.",
+    "All amounts are synthetic decimal strings. None is a refund estimate."
+  ],
+  "cases": [
+    {
+      "id": "merge-lower-income",
+      "taxYear": 2026,
+      "W": "50000.00",
+      "D": "60000.00",
+      "B": "30000.00",
+      "expected": {
+        "separateTotalTax": "900.00",
+        "mergedTotalTax": "600.00",
+        "lowerTaxOption": "merged",
+        "difference": "300.00"
+      }
+    },
+    {
+      "id": "separate-higher-income",
+      "taxYear": 2026,
+      "W": "300000.00",
+      "D": "60000.00",
+      "B": "36000.00",
+      "expected": {
+        "separateTotalTax": "32160.00",
+        "mergedTotalTax": "38280.00",
+        "lowerTaxOption": "separate",
+        "difference": "6120.00"
+      }
+    },
+    {
+      "id": "bonus-cliff-one-cent-above",
+      "taxYear": 2026,
+      "W": "300000.00",
+      "D": "60000.00",
+      "B": "36000.01",
+      "expected": {
+        "separateTotalTax": "34470.00",
+        "mergedTotalTax": "38280.00",
+        "lowerTaxOption": "separate",
+        "difference": "3810.00"
+      }
+    },
+    {
+      "id": "unused-deductions-absorb-bonus",
+      "taxYear": 2026,
+      "W": "20000.00",
+      "D": "60000.00",
+      "B": "30000.00",
+      "expected": {
+        "separateTotalTax": "900.00",
+        "mergedTotalTax": "0.00",
+        "lowerTaxOption": "merged",
+        "difference": "900.00"
+      }
+    },
+    {
+      "id": "zero-bonus-equal",
+      "taxYear": 2026,
+      "W": "200000.00",
+      "D": "60000.00",
+      "B": "0.00",
+      "expected": {
+        "separateTotalTax": "11480.00",
+        "mergedTotalTax": "11480.00",
+        "lowerTaxOption": "equal",
+        "difference": "0.00"
+      }
+    },
+    {
+      "id": "income-year-2027-filed-in-2028",
+      "taxYear": 2027,
+      "filingYear": 2028,
+      "W": "300000.00",
+      "D": "60000.00",
+      "B": "36000.00",
+      "expected": {
+        "separateTotalTax": "32160.00",
+        "mergedTotalTax": "38280.00",
+        "lowerTaxOption": "separate",
+        "difference": "6120.00"
+      }
+    },
+    {
+      "id": "policy-expiry-recheck",
+      "taxYear": 2028,
+      "W": "300000.00",
+      "D": "60000.00",
+      "B": "36000.00",
+      "expected": {
+        "comparisonStatus": "blocked",
+        "reason": "separate_bonus_policy_requires_reverification_after_2027"
+      }
+    },
+    {
+      "id": "donation-needs-special-calculation",
+      "taxYear": 2026,
+      "W": "300000.00",
+      "D": "60000.00",
+      "B": "36000.00",
+      "hasDonationAllocation": true,
+      "expected": {
+        "comparisonStatus": "requires_professional_review",
+        "reason": "donation_allocation_not_supported_by_simplified_formula"
+      }
+    }
+  ]
+}

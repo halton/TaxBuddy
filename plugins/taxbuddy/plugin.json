@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "taxbuddy",
+  "version": "0.1.0",
+  "description": "TaxBuddy (抵税棒棒棒) layered China IIT deduction screening, bonus comparison, evidence guidance, and surface safety skills (common core + browser + mobile).",
+  "author": {
+    "name": "Halton Huo"
+  },
+  "repository": "https://github.com/halton/TaxBuddy",
+  "license": "MIT",
+  "keywords": ["taxbuddy", "china-iit", "tax-deduction", "browser-extension", "mobile-automation"]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "taxbuddy-marketplace",
+  "owner": {
+    "name": "Halton Huo"
+  },
+  "metadata": {
+    "description": "Official TaxBuddy (抵税棒棒棒) multi-surface Agent Skills & Plugins catalog",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "taxbuddy",
+      "description": "Layered China IIT deduction screening, annual bonus comparison, evidence guidance, and Browser/Mobile execution guardrails.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "source": "./plugins/taxbuddy"
+    }
+  ]
+}

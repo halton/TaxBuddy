@@ -44,4 +44,4 @@ jobs:
         run: pnpm exec playwright install chromium && pnpm test:e2e
 
       - name: Repository safety and skill checks
-        run: pnpm check:repo
+        run: pnpm skill:check && pnpm check:repo

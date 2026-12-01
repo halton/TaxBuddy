@@ -17,6 +17,9 @@
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "skill:sync": "node scripts/sync-marketplace.mjs",
+    "skill:check": "node scripts/sync-marketplace.mjs --check",
+    "taxbuddy:cli": "node packages/core/dist/cli.js",
     "check:repo": "node scripts/check-repo.mjs"
   },
   "devDependencies": {

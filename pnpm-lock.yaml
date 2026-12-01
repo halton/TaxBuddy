@@ -128,6 +128,46 @@ importers:
         specifier: ^3.0.9
         version: 3.2.7(@types/node@22.20.5)
 
+  apps/mobile-connector:
+    dependencies:
+      '@taxbuddy/automation-contracts':
+        specifier: workspace:*
+        version: link:../../packages/automation-contracts
+      '@taxbuddy/filing-plan':
+        specifier: workspace:*
+        version: link:../../packages/filing-plan
+      '@taxbuddy/mobile-driver':
+        specifier: workspace:*
+        version: link:../../packages/mobile-driver
+      '@taxbuddy/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+    devDependencies:
+      '@taxbuddy/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      tsup:
+        specifier: ^8.4.0
+        version: 8.5.1(postcss@8.5.33)(typescript@5.9.3)
+      vitest:
+        specifier: ^3.0.9
+        version: 3.2.7(@types/node@22.20.5)
+
+  packages/ai-provider:
+    dependencies:
+      '@taxbuddy/privacy':
+        specifier: workspace:*
+        version: link:../privacy
+      '@taxbuddy/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@taxbuddy/tax-domain':
+        specifier: workspace:*
+        version: link:../tax-domain
+      zod:
+        specifier: ^3.24.2
+        version: 3.25.76
+
   packages/automation-contracts:
     dependencies:
       '@taxbuddy/filing-plan':
@@ -197,6 +237,34 @@ importers:
       zod:
         specifier: ^3.24.2
         version: 3.25.76
+
+  packages/mobile-driver:
+    dependencies:
+      '@taxbuddy/ai-provider':
+        specifier: workspace:*
+        version: link:../ai-provider
+      '@taxbuddy/automation-contracts':
+        specifier: workspace:*
+        version: link:../automation-contracts
+      '@taxbuddy/filing-plan':
+        specifier: workspace:*
+        version: link:../filing-plan
+      '@taxbuddy/privacy':
+        specifier: workspace:*
+        version: link:../privacy
+      '@taxbuddy/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@taxbuddy/tax-domain':
+        specifier: workspace:*
+        version: link:../tax-domain
+    devDependencies:
+      '@taxbuddy/browser-driver':
+        specifier: workspace:*
+        version: link:../browser-driver
+      '@taxbuddy/core':
+        specifier: workspace:*
+        version: link:../core
 
   packages/privacy:
     dependencies:

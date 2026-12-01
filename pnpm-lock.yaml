@@ -42,7 +42,43 @@ importers:
         specifier: ^3.0.9
         version: 3.2.7(@types/node@22.20.5)
 
+  packages/automation-contracts:
+    dependencies:
+      '@taxbuddy/filing-plan':
+        specifier: workspace:*
+        version: link:../filing-plan
+      '@taxbuddy/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@taxbuddy/tax-domain':
+        specifier: workspace:*
+        version: link:../tax-domain
+      zod:
+        specifier: ^3.24.2
+        version: 3.25.76
+
+  packages/filing-plan:
+    dependencies:
+      '@taxbuddy/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@taxbuddy/tax-domain':
+        specifier: workspace:*
+        version: link:../tax-domain
+      zod:
+        specifier: ^3.24.2
+        version: 3.25.76
+
   packages/shared: {}
+
+  packages/tax-domain:
+    dependencies:
+      '@taxbuddy/shared':
+        specifier: workspace:*
+        version: link:../shared
+      zod:
+        specifier: ^3.24.2
+        version: 3.25.76
 
 packages:
 
@@ -1396,6 +1432,9 @@ packages:
     resolution: {integrity: sha1-ApTrPe4FAo0x7hpfosVWpqrxChs=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/yocto-queue/-/yocto-queue-0.1.0.tgz}
     engines: {node: '>=10'}
 
+  zod@3.25.76:
+    resolution: {integrity: sha1-JoQcP2/SKmonYOfMtxkXl2hHHjQ=, tarball: https://ms-feed-25.pkgs.visualstudio.com/1es-public/_packaging/npm-public/npm/registry/zod/-/zod-3.25.76.tgz}
+
 snapshots:
 
   '@esbuild/aix-ppc64@0.27.7':
@@ -2568,3 +2607,5 @@ snapshots:
   word-wrap@1.2.5: {}
 
   yocto-queue@0.1.0: {}
+
+  zod@3.25.76: {}

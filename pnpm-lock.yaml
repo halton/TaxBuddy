@@ -57,7 +57,52 @@ importers:
         specifier: ^3.24.2
         version: 3.25.76
 
+  packages/core:
+    dependencies:
+      '@taxbuddy/filing-plan':
+        specifier: workspace:*
+        version: link:../filing-plan
+      '@taxbuddy/privacy':
+        specifier: workspace:*
+        version: link:../privacy
+      '@taxbuddy/rule-engine':
+        specifier: workspace:*
+        version: link:../rule-engine
+      '@taxbuddy/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@taxbuddy/tax-domain':
+        specifier: workspace:*
+        version: link:../tax-domain
+      zod:
+        specifier: ^3.24.2
+        version: 3.25.76
+
   packages/filing-plan:
+    dependencies:
+      '@taxbuddy/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@taxbuddy/tax-domain':
+        specifier: workspace:*
+        version: link:../tax-domain
+      zod:
+        specifier: ^3.24.2
+        version: 3.25.76
+
+  packages/privacy:
+    dependencies:
+      '@taxbuddy/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@taxbuddy/tax-domain':
+        specifier: workspace:*
+        version: link:../tax-domain
+      zod:
+        specifier: ^3.24.2
+        version: 3.25.76
+
+  packages/rule-engine:
     dependencies:
       '@taxbuddy/shared':
         specifier: workspace:*
